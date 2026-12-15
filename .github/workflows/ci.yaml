@@ -15,18 +15,19 @@ jobs:
         strategy:
             fail-fast: false
             matrix:
-                # A `sylius/sylius: ^2.1` friss feloldásban a 2.3-as sort is
-                # megengedi (Symfony 8, DBAL 4). A plugin PHP-alapú service-
-                # konfigot használ, de a támogatott sort a szállító-pluginokkal
-                # együtt mérjük (FoxPost #205): 2.1 alsó határ, 2.2 a befogadó
-                # bolt sora.
+                # A `sylius/sylius: ^2.2` két sora: a 2.2 Symfony 7.4-gyel és
+                # DBAL 3-mal, a 2.3 Symfony 8-cal és DBAL 4-gyel oldódik fel. A 2.1
+                # egyetlen kiadása sem telepíthető (a Composer security-advisory
+                # blokkja), ezért a 2.2 az alsó határ.
                 include:
-                    - php: '8.4'
-                      sylius: '~2.1.0'
                     - php: '8.4'
                       sylius: '~2.2.0'
                     - php: '8.5'
                       sylius: '~2.2.0'
+                    - php: '8.4'
+                      sylius: '~2.3.0'
+                    - php: '8.5'
+                      sylius: '~2.3.0'
         steps:
             - uses: actions/checkout@v4
 
@@ -49,7 +50,7 @@ jobs:
                   composer-options: "--with sylius/sylius:${{ matrix.sylius }}"
 
             - name: A feloldott kulcsverziók
-              run: composer show --no-ansi | grep -E '^(codeconjure/|sylius/sylius |symfony/dependency-injection )'
+              run: composer show --no-ansi | grep -E '^(codeconjure/|sylius/sylius |symfony/dependency-injection |doctrine/dbal )'
 
             - name: Unit tesztek
               run: vendor/bin/phpunit

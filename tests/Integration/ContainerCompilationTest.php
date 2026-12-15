@@ -20,6 +20,7 @@ use CodeConjure\SyliusGlsPlugin\Pickup\DeliveryPointCatalog;
 use CodeConjure\SyliusGlsPlugin\Shipping\GlsShippingCalculator;
 use CodeConjure\SyliusGlsPlugin\Shipping\GlsShippingMethodEligibilityChecker;
 use CodeConjure\SyliusGlsPlugin\Tests\Support\EmptyPaymentMethodsResolver;
+use CodeConjure\SyliusGlsPlugin\Tests\Support\ExtensionConfig;
 use CodeConjure\SyliusGlsPlugin\Tests\Support\ShipmentBuilder;
 use CodeConjure\SyliusGlsPlugin\Twig\GlsRuntime;
 use PHPUnit\Framework\TestCase;
@@ -222,7 +223,7 @@ final class ContainerCompilationTest extends TestCase
 
         (new CodeConjureSyliusGlsExtension())->prepend($container);
 
-        $paths = $container->getExtensionConfig('doctrine_migrations')[0]['migrations_paths'] ?? null;
+        $paths = ExtensionConfig::of($container, 'doctrine_migrations')[0]['migrations_paths'] ?? null;
         self::assertSame(['CodeConjure\\SyliusGlsPlugin\\Migrations' => '@CodeConjureSyliusGlsPlugin/src/Migrations'], $paths);
         self::assertDirectoryExists(\dirname(__DIR__, 2) . '/src/Migrations');
     }
@@ -327,7 +328,7 @@ final class ContainerCompilationTest extends TestCase
 
         (new CodeConjureSyliusGlsExtension())->prepend($container);
 
-        $hooks = $container->getExtensionConfig('sylius_twig_hooks')[0]['hooks'] ?? null;
+        $hooks = ExtensionConfig::of($container, 'sylius_twig_hooks')[0]['hooks'] ?? null;
         self::assertIsArray($hooks);
 
         $widget = $hooks['sylius_shop.checkout.select_shipping.content.form.shipments.shipment.carrier_fields'] ?? null;
