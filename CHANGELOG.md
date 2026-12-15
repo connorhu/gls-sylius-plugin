@@ -5,7 +5,7 @@ sor azt jelenti, hogy a nyilvános API még mozog: egy `0.y.z` → `0.(y+1).0`
 váltás törő változást is tartalmazhat, a javító kiadások viszont
 visszafelé kompatibilisek.
 
-## [Nem kiadott]
+## [0.8.0] – 2026-12-15
 
 Symfony 8 / DBAL 4 (a bolt Symfony 8-váltásának előkészítése, #8).
 
@@ -178,6 +178,7 @@ A plugin váza, üzleti funkció nélkül.
 - Kapuk: PHPUnit, PHPStan level 9, ECS — GitHub Actionsön (PHP 8.4/8.5 ×
   Sylius 2.1/2.2), plusz `--prefer-lowest` tesztfutás.
 
+[0.8.0]: https://github.com/connorhu/gls-sylius-plugin/releases/tag/0.8.0
 [0.7.0]: https://github.com/connorhu/gls-sylius-plugin/releases/tag/0.7.0
 [0.6.0]: https://github.com/connorhu/gls-sylius-plugin/releases/tag/0.6.0
 [0.5.0]: https://github.com/connorhu/gls-sylius-plugin/releases/tag/0.5.0
