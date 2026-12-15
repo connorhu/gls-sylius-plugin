@@ -5,6 +5,19 @@ sor azt jelenti, hogy a nyilvános API még mozog: egy `0.y.z` → `0.(y+1).0`
 váltás törő változást is tartalmazhat, a javító kiadások viszont
 visszafelé kompatibilisek.
 
+## [Nem kiadott]
+
+Symfony 8 / DBAL 4 (a bolt Symfony 8-váltásának előkészítése, #8).
+
+### Változott
+
+- A Symfony-constraintek `^7.4 || ^8.0`-ra bővülnek (`http-client`, `workflow`,
+  `yaml`, a fejlesztői `css-selector` és `dom-crawler`).
+- A `sylius/sylius` alsó határa `^2.1` → `^2.2`: a 2.1 egyetlen kiadása sem
+  telepíthető, mert a Composer security-advisory blokkja kizárja.
+- A CI a Sylius 2.2 (Symfony 7.4, DBAL 3) és 2.3 (Symfony 8, DBAL 4) sorát
+  méri PHP 8.4-en és 8.5-ön.
+
 ## [0.7.0] – 2026-11-14
 
 A címkés lap kezdőpozíciója (bolt-issue #263).
